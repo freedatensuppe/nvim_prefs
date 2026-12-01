@@ -121,6 +121,20 @@ local plugins = {
 			vim.fn["mkdp#util#install"]()
 		end,
 	},
+	{
+		"allaman/emoji.nvim",
+		ft = { "markdown", "typst", "tex" }, -- adjust to your needs
+		-- make keymaps also lazy-load the plugin
+		keys = {
+			{ "<leader>fe", "<cmd>Telescope emoji<cr>", desc = "telescope find emoji" },
+		},
+		dependencies = { "nvim-telescope/telescope.nvim" },
+		opts = {},
+		config = function(_, opts)
+			require("emoji").setup(opts)
+			require("telescope").load_extension("emoji")
+		end,
+	},
 }
 
 return plugins
